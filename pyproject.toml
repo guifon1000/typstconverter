@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "md2typst"
+version = "1.0.0"
+description = "Convertisseur Markdown -> Typst (et PDF) : tableaux réels, échappement typst robuste"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "guifon1000" }]
+dependencies = []
+
+[project.scripts]
+md2typst = "typstconverter.cli:main"
+typstconverter = "typstconverter.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["typstconverter*"]
