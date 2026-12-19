@@ -100,3 +100,31 @@ def test_le_reste_compile_avec_typst(tmp_path):
     r = subprocess.run(["typst", "compile", str(typ)],
                        capture_output=True, text=True)
     assert r.returncode == 0, r.stderr
+
+
+def test_dollars_monetaires_pas_maths():
+    """Deux dollars monétaires sur une ligne ne forment PAS des maths."""
+    md = ("| A | B |\n|---|---|\n"
+          "| 210 $/h (~1 550 $/jour) | 100 $ |")
+    out = conv(md)
+    assert "\\$/h" in out           # dollars échappés, jamais maths
+    assert "((" not in out           # aucune fraction math avalée
+    if TYPST_DISPONIBLE:
+        compile_ok(md)
+
+
+def test_maths_inline_reste_maths_avec_heuristique():
+    out = conv("aire $\\frac{a}{b}$ fin et $x$ seul")
+    assert "((a)/(b))" in out        # vraies maths toujours converties
+
+
+def compile_ok(md):
+    """Le document converti COMPILE avec typst (si disponible)."""
+    import tempfile, pathlib
+    from typstconverter.core import _entete_typst
+    with tempfile.TemporaryDirectory() as d:
+        typ = pathlib.Path(d) / "t.typ"
+        typ.write_text(_entete_typst() + conv(md), encoding="utf-8")
+        r = subprocess.run(["typst", "compile", str(typ)],
+                           capture_output=True, text=True)
+        assert r.returncode == 0, r.stderr

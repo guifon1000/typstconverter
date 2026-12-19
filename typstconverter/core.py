@@ -175,7 +175,10 @@ class MarkdownToTypstConverter:
         # 1. code inline : contenu verbatim (typst raw)
         text = re.sub(r"`[^`]+`", _protege, text)
         # 2. maths inline : converties puis protégées
-        text = re.sub(r"\$([^$]+)\$", _echappe, text)
+        #    Heuristique pandoc : l'ouverture $ n'est PAS suivie d'espace
+        #    et la fermeture $ n'est PAS précédée d'espace — sinon ce
+        #    sont des dollars monétaires (210 $/h ... 550 $/jour).
+        text = re.sub(r"\$([^\s$](?:[^$]*?[^\s$])?)\$", _echappe, text)
 
         # 3. constructions typst générées — UNE passe unique pour les
         #    emphases (sinon l'italique dévorait le gras)
