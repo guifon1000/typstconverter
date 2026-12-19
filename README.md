@@ -1,36 +1,37 @@
-# md2typst — Markdown -> Typst (et PDF)
 
-Convertisseur **standalone** (stdlib uniquement) qui produit des
-documents typst qui **compilent** : pas de surprise au `typst compile`.
+# md2typst — Markdown -> Typst (and PDF)
+
+A **standalone** converter (stdlib only) that produces typst documents
+that **compile**: no surprises at `typst compile` time.
 
 ```
 md2typst document.md            # -> document.typ
 md2typst document.md --pdf      # -> document.pdf
 ```
 
-## Ce qu'il fait bien
+## What it does well
 
-- **Tableaux markdown -> vrais `#table(...)`** avec `table.header`
-  (l'ancien écosystème les détruisait en commentaires).
-- **Échappement typst robuste** : le texte courant est échappé
-  (`\#`, `\$`, `\@`, `\[`, `\]`, backslash, `*` et `_` non appariés)
-  pendant que code inline, maths ($..$) et constructions générées
-  (#image, #link, gras, italique) sont **protégés**.
-- **Emphases en une passe** : `**gras**` reste `*gras*` (l'italique ne
-  le dévore pas), `*italique*` -> `_italique_`, `~~barré~~` ->
+- **Markdown tables -> real `#table(...)`** with `table.header`
+  (the old ecosystem mangled them into comments).
+- **Robust typst escaping**: body text is escaped
+  (`\#`, `\$`, `\@`, `\[`, `\]`, backslash, unpaired `*` and `_`)
+  while inline code, math ($..$) and generated constructs
+  (#image, #link, bold, italic) are **protected**.
+- **Single-pass emphasis**: `**bold**` becomes `*bold*` (italic does not
+  swallow it), `*italic*` -> `_italic_`, `~~strikethrough~~` ->
   `#strike[..]`.
-- **Maths LaTeX courantes -> math typst** : `\frac`, `\sqrt`, `\pi`,
-  grecs, opérateurs, `\text{..}`.
-- **Titres Setext** (`Titre` suivi de `===` / `---`), listes, citations
-  (`#quote`), lignes horizontales, liens (`#link`), images (`#image`).
-- **Polices avec repli** : `("Linux Libertine", "New Computer Modern")`,
-  `lang: "fr"`, paragraphe justifié — en-tête standard désactivable
-  (`--no-header`).
+- **Common LaTeX math -> typst math**: `\frac`, `\sqrt`, `\pi`,
+  Greek letters, operators, `\text{..}`.
+- **Setext headings** (`Title` followed by `===` / `---`), lists, block
+  quotes (`#quote`), horizontal rules, links (`#link`), images (`#image`).
+- **Fonts with fallback**: `("Linux Libertine", "New Computer Modern")`,
+  `lang: "fr"`, justified paragraphs — the standard header can be
+  disabled (`--no-header`).
 
-## Prérequis
+## Requirements
 
-- Python >= 3.10 (stdlib uniquement).
-- `typst` dans le PATH **uniquement** pour `--pdf`
+- Python >= 3.10 (stdlib only).
+- `typst` on the PATH, **only** for `--pdf`
   (https://typst.app / `winget install typst`).
 
 ## Installation
@@ -40,15 +41,15 @@ cd C:/Users/guill/typstconverter
 pip install -e .
 ```
 
-Deux commandes équivalentes : `md2typst` et `typstconverter`.
+Two equivalent commands: `md2typst` and `typstconverter`.
 
-## Limites honnêtes
+## Honest limitations
 
-- images : URL http non supportées par typst (chemins locaux only) ;
-- pas de maths LaTeX complexes (matrices, environnements) ;
-- le contenu des blocs de code est passé verbatim (lang conservé via
-  la clôture nue : typer le bloc dans typst si coloration voulue) ;
-- html markdown ignoré.
+- images: http URLs are not supported by typst (local paths only);
+- no complex LaTeX math (matrices, environments);
+- code block contents are passed through verbatim (bare fence, language
+  dropped: tag the block in typst if you want syntax highlighting);
+- HTML in markdown is ignored.
 
 ## Tests
 
